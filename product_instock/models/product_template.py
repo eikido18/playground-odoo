@@ -5,7 +5,7 @@ class ProductTemplate(models.Model):
     _inherit = 'product.template'
 
     is_in_stock = fields.Boolean(
-        string='I lager',
+        string='In Stock',
         compute='_compute_is_in_stock',
         store=False,
     )

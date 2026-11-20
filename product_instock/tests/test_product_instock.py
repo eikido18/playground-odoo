@@ -1,5 +1,7 @@
 from odoo.tests import HttpCase, TransactionCase, tagged
 
+TRANSLATIONS = {'sv_SE': "I lager", 'nb_NO': "På lager"}
+
 
 class ProductInstockCommon(TransactionCase):
 
@@ -44,3 +46,29 @@ class TestProductInstockWebsite(HttpCase, ProductInstockCommon):
         self.start_tour(
             self.out_of_stock_product.website_url, 'product_instock_no_badge', login="",
         )
+
+
+@tagged('post_install', '-at_install')
+class TestProductInstockTranslation(HttpCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        for lang in TRANSLATIONS:
+            cls.env['res.lang']._activate_lang(lang)
+        cls.env['ir.module.module']._load_module_terms(['product_instock'], list(TRANSLATIONS))
+
+    def test_backend_label_translated(self):
+        field = self.env['ir.model.fields']._get('product.template', 'is_in_stock')
+        for lang, expected in TRANSLATIONS.items():
+            self.assertEqual(field.with_context(lang=lang).field_description, expected)
+
+    def test_website_badge_translations_sent(self):
+        """The product page badge is translated in the browser, so the
+        website must send this module's translations to it."""
+        for lang, expected in TRANSLATIONS.items():
+            res = self.url_open(f'/website/translations?lang={lang}')
+            self.assertEqual(res.status_code, 200)
+            module = res.json()['modules'].get('product_instock')
+            self.assertTrue(module, "product_instock translations not sent to the website")
+            self.assertIn({'id': "In Stock", 'string': expected}, module['messages'])
