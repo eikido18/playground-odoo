@@ -64,3 +64,13 @@ msgstr ""
 #: model:ir.module.module,summary:base.module_product_instock
 msgid "Shows an \"In Stock\" indicator on products that are in stock"
 msgstr ""
+
+# Not a term of this module: added by hand so nb_NO.po can translate the
+# core "Out of Stock" badge (Odoo 20.0 ships no Norwegian translation for
+# it). Odoo drops .po entries missing from this file: keep it when
+# regenerating.
+#. module: product_instock
+#. odoo-javascript
+#: code:addons/product_instock/static/src/xml/product_instock.xml:0
+msgid "Out of Stock"
+msgstr ""

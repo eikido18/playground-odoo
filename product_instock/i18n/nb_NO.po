@@ -10,7 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2026-11-20 11:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: nb\n"
+"Language: nb_NO\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -65,3 +65,14 @@ msgstr ""
 #: model:ir.module.module,summary:base.module_product_instock
 msgid "Shows an \"In Stock\" indicator on products that are in stock"
 msgstr ""
+
+# Not a term of this module: Odoo 20.0 ships no Norwegian translation for
+# the core product page badge "Out of Stock" (website_sale and
+# website_sale_stock nb.po leave it empty). Added by hand, it is not added to
+# product_instock.pot by Odoo's export: keep it in both files when
+# regenerating them.
+#. module: product_instock
+#. odoo-javascript
+#: code:addons/product_instock/static/src/xml/product_instock.xml:0
+msgid "Out of Stock"
+msgstr "Utsolgt"

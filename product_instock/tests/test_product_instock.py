@@ -72,3 +72,10 @@ class TestProductInstockTranslation(HttpCase):
             module = res.json()['modules'].get('product_instock')
             self.assertTrue(module, "product_instock translations not sent to the website")
             self.assertIn({'id': "In Stock", 'string': expected}, module['messages'])
+
+    def test_website_out_of_stock_norwegian(self):
+        """Odoo has no Norwegian translation for the core "Out of Stock"
+        badge; this module provides it."""
+        res = self.url_open('/website/translations?lang=nb_NO')
+        messages = res.json()['modules']['product_instock']['messages']
+        self.assertIn({'id': "Out of Stock", 'string': "Utsolgt"}, messages)

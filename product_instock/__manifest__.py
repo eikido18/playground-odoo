@@ -1,6 +1,6 @@
 {
     'name': 'Product In Stock Notice',
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.0.2',
     'category': 'Inventory',
     'summary': 'Shows an "In Stock" indicator on products that are in stock',
     'description': """
