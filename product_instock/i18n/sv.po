@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 11:24+0000\n"
-"PO-Revision-Date: 2026-11-20 11:24+0000\n"
+"POT-Creation-Date: 2026-12-03 07:21+0000\n"
+"PO-Revision-Date: 2026-12-03 07:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: sv\n"
@@ -20,7 +20,7 @@ msgstr ""
 #: model:ir.module.module,description:base.module_product_instock
 msgid ""
 "\n"
-"Adds a visual \"In Stock\" heads-up badge on product forms\n"
+"Adds a visual \"In stock\" heads-up badge on product forms\n"
 "and kanban views when the product has available stock.\n"
 msgstr ""
 
@@ -48,7 +48,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:product_instock.field_product_template__is_in_stock
 #: model_terms:ir.ui.view,arch_db:product_instock.product_template_form_view_instock
 #: model_terms:ir.ui.view,arch_db:product_instock.product_template_kanban_view_instock
-msgid "In Stock"
+msgid "In stock"
 msgstr "I lager"
 
 #. module: product_instock
@@ -63,5 +63,6 @@ msgstr ""
 
 #. module: product_instock
 #: model:ir.module.module,summary:base.module_product_instock
-msgid "Shows an \"In Stock\" indicator on products that are in stock"
+msgid "Shows an \"In stock\" indicator on products that are in stock"
 msgstr ""
+

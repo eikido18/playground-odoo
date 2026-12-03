@@ -11,7 +11,7 @@
                 <field name="is_in_stock" invisible="1"/>
                 <div class="badge text-bg-success float-end me-2 mt-2 fs-6"
                      invisible="not is_in_stock">
-                    In Stock
+                    In stock
                 </div>
             </xpath>
         </field>
@@ -27,7 +27,7 @@
                 <field name="is_in_stock" invisible="1"/>
                 <div class="badge text-bg-success mt-1"
                      invisible="not is_in_stock">
-                    In Stock
+                    In stock
                 </div>
             </xpath>
         </field>

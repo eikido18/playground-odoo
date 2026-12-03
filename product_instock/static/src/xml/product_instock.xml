@@ -8,7 +8,7 @@
             <div t-if="this.free_qty &gt; 0"
                  t-attf-class="availability_message_#{this.product_template} my-3">
                 <span class="badge text-bg-success">
-                    <i class="oi oi-filled me-2 text-success" data-icon="circle"/>In Stock
+                    <i class="oi oi-filled me-2 text-success" data-icon="circle"/>In stock
                 </span>
             </div>
         </xpath>

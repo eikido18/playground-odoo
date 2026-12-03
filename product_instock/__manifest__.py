@@ -1,10 +1,10 @@
 {
     'name': 'Product In Stock Notice',
-    'version': '20.0.1.0.2',
+    'version': '20.0.1.0.3',
     'category': 'Inventory',
-    'summary': 'Shows an "In Stock" indicator on products that are in stock',
+    'summary': 'Shows an "In stock" indicator on products that are in stock',
     'description': """
-        Adds a visual "In Stock" heads-up badge on product forms
+        Adds a visual "In stock" heads-up badge on product forms
         and kanban views when the product has available stock.
     """,
     'author': 'Implefy AB',

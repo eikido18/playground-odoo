@@ -1,6 +1,21 @@
 from odoo.tests import HttpCase, TransactionCase, tagged
 
-TRANSLATIONS = {'sv_SE': "I lager", 'nb_NO': "På lager"}
+# "In stock" badge, translated by this module (es/fr/de: Odoo's own wording)
+TRANSLATIONS = {
+    'sv_SE': "I lager",
+    'nb_NO': "På lager",
+    'es_ES': "En stock",
+    'fr_FR': "En stock",
+    'de_DE': "Auf Lager",
+}
+# Core "Out of Stock" badge: Odoo translates it, except in Norwegian
+OUT_OF_STOCK = {
+    'sv_SE': "Slut i lager",
+    'nb_NO': "Utsolgt",
+    'es_ES': "Agotado",
+    'fr_FR': "En rupture de stock",
+    'de_DE': "Nicht vorrätig",
+}
 
 
 class ProductInstockCommon(TransactionCase):
@@ -71,11 +86,17 @@ class TestProductInstockTranslation(HttpCase):
             self.assertEqual(res.status_code, 200)
             module = res.json()['modules'].get('product_instock')
             self.assertTrue(module, "product_instock translations not sent to the website")
-            self.assertIn({'id': "In Stock", 'string': expected}, module['messages'])
+            self.assertIn({'id': "In stock", 'string': expected}, module['messages'])
 
-    def test_website_out_of_stock_norwegian(self):
-        """Odoo has no Norwegian translation for the core "Out of Stock"
-        badge; this module provides it."""
-        res = self.url_open('/website/translations?lang=nb_NO')
-        messages = res.json()['modules']['product_instock']['messages']
-        self.assertIn({'id': "Out of Stock", 'string': "Utsolgt"}, messages)
+    def test_website_out_of_stock_translated(self):
+        """The core "Out of Stock" badge is translated in every language:
+        by Odoo, and by this module for Norwegian, which Odoo lacks."""
+        for lang, expected in OUT_OF_STOCK.items():
+            res = self.url_open(f'/website/translations?lang={lang}')
+            translated = {
+                message['string']
+                for module in res.json()['modules'].values()
+                for message in module['messages']
+                if message['id'] == "Out of Stock"
+            }
+            self.assertEqual(translated, {expected}, lang)

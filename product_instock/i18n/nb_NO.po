@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 11:24+0000\n"
-"PO-Revision-Date: 2026-11-20 11:24+0000\n"
+"POT-Creation-Date: 2026-12-03 07:21+0000\n"
+"PO-Revision-Date: 2026-12-03 07:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: nb_NO\n"
@@ -20,7 +20,7 @@ msgstr ""
 #: model:ir.module.module,description:base.module_product_instock
 msgid ""
 "\n"
-"Adds a visual \"In Stock\" heads-up badge on product forms\n"
+"Adds a visual \"In stock\" heads-up badge on product forms\n"
 "and kanban views when the product has available stock.\n"
 msgstr ""
 
@@ -48,7 +48,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:product_instock.field_product_template__is_in_stock
 #: model_terms:ir.ui.view,arch_db:product_instock.product_template_form_view_instock
 #: model_terms:ir.ui.view,arch_db:product_instock.product_template_kanban_view_instock
-msgid "In Stock"
+msgid "In stock"
 msgstr "På lager"
 
 #. module: product_instock
@@ -63,14 +63,12 @@ msgstr ""
 
 #. module: product_instock
 #: model:ir.module.module,summary:base.module_product_instock
-msgid "Shows an \"In Stock\" indicator on products that are in stock"
+msgid "Shows an \"In stock\" indicator on products that are in stock"
 msgstr ""
 
 # Not a term of this module: Odoo 20.0 ships no Norwegian translation for
-# the core product page badge "Out of Stock" (website_sale and
-# website_sale_stock nb.po leave it empty). Added by hand, it is not added to
-# product_instock.pot by Odoo's export: keep it in both files when
-# regenerating them.
+# the core "Out of Stock" badge. Added by hand, also in
+# product_instock.pot: keep it in both files when regenerating them.
 #. module: product_instock
 #. odoo-javascript
 #: code:addons/product_instock/static/src/xml/product_instock.xml:0
