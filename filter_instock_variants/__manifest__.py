@@ -1,6 +1,6 @@
 {
     'name': 'Filter In_Stock Variants',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Website',
     'summary': 'Auto-select in-stock product variant as default on website',
     'description': """
