@@ -4,39 +4,21 @@ from odoo import models
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
 
-    def _get_first_possible_combination(self, parent_combination=None, necessary_values=None):
-        """Override to prefer in-stock variants on the website.
+    def _get_first_available_combination(self, necessary_values=None):
+        """Override of `website_sale` to prefer in-stock variants on the website,
+        also for products that can be sold when out of stock.
 
-        Iterates possible combinations and returns the first one where the
-        variant has available stock. Falls back to the standard first
-        combination if no in-stock variant is found.
+        `website_sale` already skips the sold out variants, but it never considers a
+        variant as sold out when `allow_out_of_stock_order` is set. Falls back to the
+        standard combination if no in-stock variant is found.
         """
-        self.ensure_one()
+        res = super()._get_first_available_combination(necessary_values)
+        website = self.env.website
+        if not website or not self.is_storable or not self.allow_out_of_stock_order:
+            return res
 
-        website = self.env['website'].get_current_website()
-        if not website:
-            return super()._get_first_possible_combination(
-                parent_combination=parent_combination,
-                necessary_values=necessary_values,
-            )
-
-        fallback = self.env['product.template.attribute.value']
-
-        for idx, combination in enumerate(
-            self._get_possible_combinations(parent_combination, necessary_values)
-        ):
-            if idx == 0:
-                fallback = combination
-
+        for combination in self._get_possible_combinations(necessary_values):
             variant = self._get_variant_for_combination(combination)
-            if not variant:
-                continue
-
-            if not variant.is_storable:
+            if variant and website._get_product_available_qty(variant.sudo()) > 0:
                 return combination
-
-            free_qty = website._get_product_available_qty(variant.sudo())
-            if free_qty > 0:
-                return combination
-
-        return fallback
+        return res
