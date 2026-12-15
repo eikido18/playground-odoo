@@ -70,3 +70,43 @@ inheritance was checked instead by applying the xpath to the 20.0 parent templat
 3. Set "Show available qty" with a threshold above the stock: the threshold badge and **I lager** both show.
 4. Product with 0 free quantity and out-of-stock orders disallowed: "Out of Stock" shows, no **I lager**.
 5. Product with variants: switching to an out-of-stock variant hides the badge; switching back shows it.
+
+## filter_instock_variants
+
+### Technical summary
+- Manifest version bumped to `20.0.1.0.0` (module was imported as-is from 19.0 first, commit `[ADD]`).
+- No XML in the module; `odev upgrade-code --from 19.0 --to 20.0` produced no changes. No stored data, so no
+  migration script.
+- The 19.0 code **installs** on 20.0 but every product page with variants answers with an error 500.
+- The override moved from `product.template._get_first_possible_combination` to the new
+  `_get_first_available_combination`, used by the product page and the product configurators.
+- `website_sale` 20.0 natively selects the first in-stock variant, **except** for products with
+  `allow_out_of_stock_order` ("Sell when Out-of-Stock", enabled by default). The module now only adds that case.
+  If all products disallow out-of-stock orders, the module is no longer needed.
+- Added `tests/test_first_available_combination.py` (post_install).
+
+### Behavior differences with 19.0
+- Backend quotations: the configurator keeps the standard first variant. In 19.0 `get_current_website()` fell back
+  on the first website, so the module also applied there, with the stock of that website's warehouse.
+- `/shop` tiles: the tile image (products without a template image) uses the first variant, as in standard 20.0. In
+  19.0 the module also changed `_get_first_possible_variant_id`, whose result is cached and so did not follow the stock.
+- Non-storable products always use the standard first combination. In 19.0, dynamic variants not created yet were skipped.
+
+### Odoo sources
+| Breaking change | Odoo commit |
+| --- | --- |
+| `website.get_current_website()` removed, use `env.website` (no fallback) | [odoo/odoo@2545a833c8e4](https://github.com/odoo/odoo/commit/2545a833c8e46a808f799c175ed5bb43667527c1) (odoo/odoo#271724) |
+| `parent_combination` argument removed from the combination methods | [odoo/odoo@cdc7a76aef03](https://github.com/odoo/odoo/commit/cdc7a76aef0303d4582e15968328e709d2ffdbd0) (odoo/odoo#220378) |
+| `_get_first_available_combination` added, in-stock variant selected by `website_sale` | [odoo/odoo@2ebc0f3e0fa9](https://github.com/odoo/odoo/commit/2ebc0f3e0fa9c20aab909fe9d2693d3bbb8ef204) (odoo/odoo#254869) |
+| `website.default_website` is now `base.default_website` | [odoo/odoo@ae81b6f60746](https://github.com/odoo/odoo/commit/ae81b6f6074632d1a609387e53f97a61ee6c95f4) |
+
+Tests: `odev test -c -V 20.0 <fresh_db> -i filter_instock_variants -t /filter_instock_variants` -> 0 failed, 0 errors.
+With the override disabled, 3 of the tests fail (core alone does not cover `allow_out_of_stock_order`).
+
+### Functional test scenarios
+1. Storable product with variants S, M, L, "Sell when Out-of-Stock" enabled, stock on M only: its product page opens on M.
+2. Same product with stock on S as well: the page opens on S (first in sequence).
+3. No stock at all: the page opens on S.
+4. Disable "Sell when Out-of-Stock" and repeat 1-3: same results (standard Odoo).
+5. Stock on M only in a warehouse other than the website's: M is not preferred.
+6. Backend quotation: the configurator proposes the standard first variant.
