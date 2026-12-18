@@ -1,0 +1,68 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* product_instock
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 07:21+0000\n"
+"PO-Revision-Date: 2026-12-03 07:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: product_instock
+#: model:ir.module.module,description:base.module_product_instock
+msgid ""
+"\n"
+"Adds a visual \"In stock\" heads-up badge on product forms\n"
+"and kanban views when the product has available stock.\n"
+msgstr ""
+
+#. module: product_instock
+#: model:ir.model.fields,field_description:product_instock.field_ir_http__display_name
+#: model:ir.model.fields,field_description:product_instock.field_product_template__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: product_instock
+#: model:ir.model,name:product_instock.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: product_instock
+#: model:ir.model.fields,field_description:product_instock.field_ir_http__id
+#: model:ir.model.fields,field_description:product_instock.field_product_template__id
+msgid "ID"
+msgstr ""
+
+#. module: product_instock
+#. odoo-javascript
+#: code:addons/product_instock/static/src/xml/product_instock.xml:0
+#: model:ir.model.fields,field_description:product_instock.field_product_product__is_in_stock
+#: model:ir.model.fields,field_description:product_instock.field_product_template__is_in_stock
+#: model_terms:ir.ui.view,arch_db:product_instock.product_template_form_view_instock
+#: model_terms:ir.ui.view,arch_db:product_instock.product_template_kanban_view_instock
+msgid "In stock"
+msgstr "I lager"
+
+#. module: product_instock
+#: model:ir.model,name:product_instock.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: product_instock
+#: model:ir.module.module,shortdesc:base.module_product_instock
+msgid "Product In Stock Notice"
+msgstr ""
+
+#. module: product_instock
+#: model:ir.module.module,summary:base.module_product_instock
+msgid "Shows an \"In stock\" indicator on products that are in stock"
+msgstr ""
+
